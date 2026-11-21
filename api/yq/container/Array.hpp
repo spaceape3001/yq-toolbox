@@ -498,6 +498,16 @@ namespace yq {
             return int_range(L, max(L,U));
         }
 
+		/*! \brief Hard ranges with a "bumper"
+		
+			This is used for situations where you need 2..3... more room
+			for the expression; so the upper range will deduct this for 
+			your result.  Thus you can effectively do:
+			for i = lo...hi-bumper do { whatever }
+		
+			\param bumper	number to deduct for each axis (uniform for all axes)
+			\return The ranges so you can do for( i=lo; i<hi; ++i) per axis
+		*/
         constexpr ranges_type hard_ranges(index_type bumper) const noexcept
         {
             return hard_ranges(impl::uniform_coord<index_type, DIMS>(bumper));
