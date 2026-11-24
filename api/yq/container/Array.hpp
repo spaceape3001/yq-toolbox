@@ -522,6 +522,11 @@ namespace yq {
             return m_calc.hardHi;
         }
 
+		/*! \brief Soft high index
+		
+			These are the "soft" indices, without including the ghost cells.
+			So, the algorithm can do for(i=lo;i<high;++i) { whatever }.
+		*/
         constexpr const coord_type&  high() const noexcept
         {
             return m_calc.softHi;
