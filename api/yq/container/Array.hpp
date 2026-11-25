@@ -623,7 +623,8 @@ namespace yq {
             return ret;
         }
         
-
+		/*! \brief Returns reference to the array memory
+		*/
         Memory          memory(ref_k) const 
         {
             return Memory(REF, m_data);
