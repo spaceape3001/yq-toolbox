@@ -630,6 +630,8 @@ namespace yq {
             return Memory(REF, m_data);
         }
         
+		/*! \brief Returns copy of the array memory
+		*/
         Memory          memory(copy_k) const 
         {
             return Memory(COPY, m_data);
