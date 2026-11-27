@@ -655,6 +655,8 @@ namespace yq {
             return m_calc.order; 
         }
         
+        /*! \brief Ranges of all the dimensions
+        */
         constexpr ranges_type ranges() const noexcept
         {
             return int_range(low(), high());
