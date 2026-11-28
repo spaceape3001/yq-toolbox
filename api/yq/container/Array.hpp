@@ -706,6 +706,8 @@ namespace yq {
             return build(v);
         }
 
+		/*! \brief Range for all the rows of a 2D array
+		*/
         template <typename=void>
         requires (DIMS == 2)
         range_type          rows() const
