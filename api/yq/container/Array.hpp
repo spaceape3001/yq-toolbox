@@ -952,6 +952,10 @@ namespace yq {
             return m_calc.softLo;
         }
 
+		/*! \brief "Soft" ranges to the axes
+		
+			\note The soft ranges do *NOT* include ghost layers.
+		*/
         constexpr ranges_type soft_ranges() const noexcept
         {
             return int_range(soft_low(), soft_high());
