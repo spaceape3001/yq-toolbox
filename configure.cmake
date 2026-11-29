@@ -30,6 +30,8 @@ if(NOT YOUR_QUILL_TOOLBOX)
         set(CMAKE_CONFIGURATION_TYPES Debug;Release)
     endif()
 
+    message("Configuring for C++ compiiler ${CMAKE_CXX_COMPILER_ID}/${CMAKE_CXX_COMPILER_VERSION}")
+
     set(CMAKE_CXX_STANDARD 26)                  # C++26 is the standard (may be bumped in the future)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
 

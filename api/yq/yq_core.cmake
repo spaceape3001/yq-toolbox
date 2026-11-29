@@ -69,11 +69,7 @@ add_library(yq_core SHARED
     stream/StdStream.cpp
     stream/Text.cpp
     
-    text/Encode64.cpp
-    text/misc.cpp
-    text/misc32.cpp
-    text/parse.cpp
-    text/parse32.cpp
+    text/text_core.cpp
 )
 
 target_compile_definitions(yq_core

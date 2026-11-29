@@ -4,7 +4,7 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
-//#include "Encode64.ipp"
+//#include "Encode64.ipp" (in core)
 #include "IgCase.ipp"
 #include "IterUtf8.ipp"
 #include "MaybeCase.ipp"
@@ -26,10 +26,10 @@
 #include "join32.ipp"
 #include "match.ipp"
 #include "match32.ipp"
-//#include "misc.ipp"
-//#include "misc32.ipp"
-//#include "parse.ipp"
-//#include "parse32.ipp"
+//#include "misc.ipp" (in core)
+//#include "misc32.ipp" (in core)
+//#include "parse.ipp" (in core)
+//#include "parse32.ipp" (in core)
 #include "split.ipp"
 #include "split32.ipp"
 #include "testing.ipp"
