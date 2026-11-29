@@ -36,38 +36,12 @@ add_library(yq_core SHARED
     
     hash/MD5.cpp
 
-    meta/AnyArgHelper.cpp
-    meta/ArgMeta.cpp
-    meta/CompoundMeta.cpp
-    meta/ConstructorMeta.cpp
-    meta/Generator.cpp
-    #meta/EnumerationMeta.cpp
-    meta/GlobalMeta.cpp
-    meta/Meta.cpp
-    meta/MetaWriter.cpp
-    meta/MethodMeta.cpp
-    meta/ObjectMeta.cpp
-    meta/OperatorMeta.cpp
-    meta/PropertyMeta.cpp
-    meta/PropGetter.cpp
-    meta/PropSetter.cpp
-    meta/StdTypes.cpp
-    meta/TypeMeta.cpp
-    meta/UntypeMeta.cpp
+	meta/meta.cpp
     
     #   Moving this here as many more need it than simply "net"
     net/Url.cpp
 
-    stream/Bytes.cpp
-    stream/File.cpp
-    stream/First.cpp
-    stream/LineCol.cpp
-    stream/Logger.cpp
-    stream/Null.cpp
-    stream/StdError.cpp
-    stream/StdOutput.cpp
-    stream/StdStream.cpp
-    stream/Text.cpp
+    stream/stream.cpp
     
     text/text_core.cpp
 )
