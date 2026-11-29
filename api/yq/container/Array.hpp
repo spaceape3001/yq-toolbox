@@ -983,11 +983,13 @@ namespace yq {
             return m_calc.softHi;
         }
 
+		//! Stride of the dimensions (ie, true delta in memory index for successive marching)
         constexpr const size_c&  stride() const noexcept
         {
             return m_calc.stride();
         }
 
+		//! Total number of bytes to the array
         constexpr size_t  total_bytes() const noexcept
         {
             return m_calc.total * sizeof(value_type);
