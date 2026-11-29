@@ -967,6 +967,7 @@ namespace yq {
             return m_calc.softHi;
         }
 
+		//! Stride of the dimensions (ie, true delta in memory index for successive marching)
         constexpr const size_c&  stride() const noexcept
         {
             return m_calc.stride();
