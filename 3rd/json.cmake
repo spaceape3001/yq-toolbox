@@ -12,5 +12,6 @@ if(NOT TARGET yq_json)
         ${json_dir}/include/nlohmann/json.hpp
     )
     target_include_directories(yq_json INTERFACE ${json_dir}/include)
+    target_compile_definitions(yq_json INTERFACE YQ_JSON_API=1)
 endif()
 
