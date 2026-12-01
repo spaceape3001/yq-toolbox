@@ -1043,6 +1043,12 @@ namespace yq {
             return m_data[idx];
         }
 
+        /*! Indexing function
+        
+			This gets the specified value from the array.  If the coordinate 
+			maps to an out-of-range index, the thread safe bad data 
+			reference is returned. 
+        */
         const value_type&    get( const coord_type& c) const 
         {
             size_t  idx = index(c);
