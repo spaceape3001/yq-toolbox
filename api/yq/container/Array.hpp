@@ -1027,6 +1027,12 @@ namespace yq {
             return m_data[idx];
         }
         
+        /*! Indexing operator
+        
+			This gets the specified value from the array.  If the coordinate 
+			maps to an out-of-range index, the thread safe bad data 
+			reference is returned. 
+        */
         template <typename=void>
         requires is_mutable
         value_type&    operator()( const coord_type& c)
