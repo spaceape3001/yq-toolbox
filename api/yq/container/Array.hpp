@@ -1013,7 +1013,7 @@ namespace yq {
             return size() < total_elements();
         }
         
-        /*! Indexing operator
+        /*! Value by indices operator
         
 			This gets the specified value from the array.  If the coordinate 
 			maps to an out-of-range index, the thread safe bad data 
@@ -1027,7 +1027,7 @@ namespace yq {
             return m_data[idx];
         }
         
-        /*! Indexing operator
+        /*! Editable value by indices operator
         
 			This gets the specified value from the array.  If the coordinate 
 			maps to an out-of-range index, the thread safe bad data 
@@ -1043,7 +1043,7 @@ namespace yq {
             return m_data[idx];
         }
 
-        /*! Indexing function
+        /*! Value by indices function
         
 			This gets the specified value from the array.  If the coordinate 
 			maps to an out-of-range index, the thread safe bad data 
@@ -1057,6 +1057,12 @@ namespace yq {
             return m_data[idx];
         }
         
+        /*! Editable value by indices function
+        
+			This gets the specified value from the array.  If the coordinate 
+			maps to an out-of-range index, the thread safe bad data 
+			reference is returned. 
+        */
         template <typename=void>
         requires is_mutable
         value_type&         edit( const coord_type& c)
