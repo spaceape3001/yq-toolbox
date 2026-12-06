@@ -10,7 +10,6 @@
 #include <yq/resource/ResourceByteDriver.hxx>
 #include <yq/resource/ResourceConverter.hxx>
 #include <yq/resource/ResourceFileDriver.hxx>
-#include <yq/resource/ResourceJsonDriver.hxx>
 #include <yq/resource/ResourceKVDocumentDriver.hxx>
 #include <yq/resource/ResourceKVTreeDriver.hxx>
 #include <yq/resource/ResourceStreamDriver.hxx>
@@ -19,6 +18,10 @@
 #include <yq/resource/ResourceXmlDriver.hxx>
 #include <yq/trait/always_false.hpp>
 #include <type_traits>
+
+#ifdef YQ_JSON_API
+#include <yq/resource/ResourceJsonDriver.hxx>
+#endif
 
 namespace yq {
     template <typename A>
@@ -45,10 +48,12 @@ namespace yq {
             Resource::add_infoer( new TypedResourceByteInfoer<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<MyInfoPtr, Pred, const ByteArray&>){
             Resource::add_infoer( new TypedResourceByteInfoerNoAPI<A,Pred>(sp, std::move(fn), sl));
+#ifdef YQ_JSON_API
         } else if constexpr (std::is_invocable_r_v<MyInfoPtr, Pred, const json&, const ResourceInfoAPI&>){
             Resource::add_infoer( new TypedResourceJsonInfoer<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<MyInfoPtr, Pred, const json&>){
             Resource::add_infoer( new TypedResourceJsonInfoerNoAPI<A,Pred>(sp, std::move(fn), sl));
+#endif
         } else if constexpr (std::is_invocable_r_v<MyInfoPtr, Pred, const KVDocument&, const ResourceInfoAPI&>){
             Resource::add_infoer( new TypedResourceKVDocumentInfoer<A,Pred>(sp, std::move(fn), sp.recursive, sl));
         } else if constexpr (std::is_invocable_r_v<MyInfoPtr, Pred, const KVDocument&>){
@@ -90,10 +95,12 @@ namespace yq {
             Resource::add_loader( new TypedResourceByteLoader<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<Ref<A>, Pred, const ByteArray&>){
             Resource::add_loader( new TypedResourceByteLoaderNoAPI<A,Pred>(sp, std::move(fn), sl));
+#ifdef YQ_JSON_API
         } else if constexpr (std::is_invocable_r_v<Ref<A>, Pred, const json&, const ResourceLoadAPI&>){
             Resource::add_loader( new TypedResourceJsonLoader<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<Ref<A>, Pred, const json&>){
             Resource::add_loader( new TypedResourceJsonLoaderNoAPI<A,Pred>(sp, std::move(fn), sl));
+#endif
         } else if constexpr (std::is_invocable_r_v<Ref<A>, Pred, const KVDocument&, const ResourceLoadAPI&>){
             Resource::add_loader( new TypedResourceKVDocumentLoader<A,Pred>(sp, std::move(fn), sp.recursive, sl));
         } else if constexpr (std::is_invocable_r_v<Ref<A>, Pred, const KVDocument&>){
@@ -135,10 +142,12 @@ namespace yq {
             Resource::add_saver( new TypedResourceByteSaver<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<std::error_code, Pred, const A&, ByteArray&>){
             Resource::add_saver( new TypedResourceByteSaverNoAPI<A,Pred>(sp, std::move(fn), sl));
+#ifdef YQ_JSON_API
         } else if constexpr (std::is_invocable_r_v<std::error_code, Pred, const A&, json&, const ResourceSaveAPI&>){
             Resource::add_saver( new TypedResourceJsonSaver<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<std::error_code, Pred, const A&, json&>){
             Resource::add_saver( new TypedResourceJsonSaverNoAPI<A,Pred>(sp, std::move(fn), sl));
+#endif
         } else if constexpr (std::is_invocable_r_v<std::error_code, Pred, const A&, KVDocument&, const ResourceSaveAPI&>){
             Resource::add_saver( new TypedResourceKVDocumentSaver<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<std::error_code, Pred, const A&, KVDocument&>){
@@ -172,10 +181,12 @@ namespace yq {
             Resource::add_saver( new TypedResourceByteSaverBool<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<bool, Pred, const A&, ByteArray&>){
             Resource::add_saver( new TypedResourceByteSaverBoolNoAPI<A,Pred>(sp, std::move(fn), sl));
+#ifdef YQ_JSON_API
         } else if constexpr (std::is_invocable_r_v<bool, Pred, const A&, json&, const ResourceSaveAPI&>){
             Resource::add_saver( new TypedResourceJsonSaverBool<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<bool, Pred, const A&, json&>){
             Resource::add_saver( new TypedResourceJsonSaverBoolNoAPI<A,Pred>(sp, std::move(fn), sl));
+#endif
         } else if constexpr (std::is_invocable_r_v<bool, Pred, const A&, KVDocument&, const ResourceSaveAPI&>){
             Resource::add_saver( new TypedResourceKVDocumentSaverBool<A,Pred>(sp, std::move(fn), sl));
         } else if constexpr (std::is_invocable_r_v<bool, Pred, const A&, KVDocument&>){

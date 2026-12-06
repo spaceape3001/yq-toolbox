@@ -27,7 +27,6 @@
 #include <system_error>
 //#include <variant>
 
-
 namespace yq {
     class FileResolver;
     class ResourceLibraryMeta;

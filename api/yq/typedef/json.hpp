@@ -5,9 +5,12 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #pragma once
+#ifdef YQ_JSON_API
 
 #include <nlohmann/json_fwd.hpp>
 
 namespace yq {
     using json   = nlohmann::json;
 }
+
+#endif

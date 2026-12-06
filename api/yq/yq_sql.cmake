@@ -6,10 +6,7 @@
 
 
 add_library(yq_sql SHARED
-    sql/SqlError.cpp
-    sql/SqlLite.cpp
-    sql/SqlStatement.cpp
-    sql/SqlUtils.cpp
+    sql/sql.cpp
 )
 
 target_link_libraries(yq_sql 

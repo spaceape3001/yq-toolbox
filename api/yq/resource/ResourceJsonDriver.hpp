@@ -7,6 +7,7 @@
 #pragma once
 
 #include <yq/resource/ResourceStringDriver.hpp>
+#ifdef YQ_JSON_API
 
 namespace yq {
     class ResourceJsonInfoer : public ResourceStringInfoer {
@@ -45,3 +46,6 @@ namespace yq {
         virtual ~ResourceJsonSaver();
     };
 }
+
+#endif
+

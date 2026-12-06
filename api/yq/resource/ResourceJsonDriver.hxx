@@ -9,6 +9,8 @@
 #include <yq/resource/ResourceJsonDriver.hpp>
 #include <yq/errors.hpp>
 
+#ifdef YQ_JSON_API
+
 namespace yq {
     template <SomeResource A, typename Pred> 
     class TypedResourceJsonInfoer : public ResourceJsonInfoer {
@@ -217,3 +219,5 @@ namespace yq {
         Pred          m_function;
     };
 }
+
+#endif
