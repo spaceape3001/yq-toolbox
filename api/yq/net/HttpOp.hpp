@@ -45,7 +45,10 @@ namespace yq {
         Connect,
         
         //! Patch HTTP operation
-        Patch
+        Patch,
+        
+        //! The new Query HTTP option
+        Query
     };
 
 
@@ -75,5 +78,8 @@ namespace yq {
     
     //! HTTP Trace operation
     static constexpr const HttpOp hTrace                    = HttpOp::Trace;
+
+	//! HTTP Query operation
+	static constexpr const HttpOp hQuery					= HttpOp::Query;
 
 }
