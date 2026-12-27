@@ -10,4 +10,6 @@ macro(test name)
     add_test(NAME ${name} COMMAND test_${name} ${ARGN})
 endmacro()
 
+test(execute)
+set_tests_properties(execute PROPERTIES TIMEOUT 10)
 test(settings)
