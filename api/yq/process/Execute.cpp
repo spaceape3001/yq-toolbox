@@ -27,29 +27,34 @@ namespace yq {
             const std::string&  cmd = args[0];
             redi::pstream   proc(cmd, args, mode);
             auto p = proc.rdbuf();
-            if(!stdInput.empty()){
+            if(proc && !stdInput.empty()){
                 proc.write(stdInput.data(), stdInput.size());
                 p->peof();
             }
-         
-            //bool moreOut    = true;
-            //bool moreErr    = stdErrors != nullptr;
-            char buf[1024];
-            std::streamsize n   = 0;
-            auto& out   = proc.out();
-            auto& err   = proc.err();
-            
-            do {
-                while((n = out.readsome(buf, sizeof(buf))) > 0){
-                    ret.append(buf, n);
-                }
-                if(stdErrors){
-                    while((n = err.readsome(buf, sizeof(buf))) > 0){
-                        stdErrors -> append(buf, n);
-                    }
-                }
-            } while((!p->exited()) || !out.eof());
-            
+
+            // out() and err() select a pipe on the same stream. Remember EOF
+            // per pipe and clear it before switching to the other one.
+            auto read_available = [](std::istream& stream, ByteArray& data){
+                char buf[1024];
+                std::streamsize n = stream.readsome(buf, sizeof(buf));
+                if(n > 0)
+                    data.append(buf, n);
+                if(!stream.eof())
+                    return true;
+                stream.clear();
+                return false;
+            };
+
+            bool moreOut = true;
+            bool moreErr = stdErrors != nullptr;
+            while(proc && (moreOut || moreErr)){
+                if(moreOut)
+                    moreOut = read_available(proc.out(), ret);
+                if(moreErr)
+                    moreErr = read_available(proc.err(), *stdErrors);
+            }
+
+            p->close();
             if(exit_code)
                 *exit_code   = p->status();
         }
